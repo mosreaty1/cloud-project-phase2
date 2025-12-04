@@ -3,7 +3,7 @@
 
 set -e
 
-echo "🧪 Testing Cloud-Based Learning Platform Services..."
+echo " Testing Cloud-Based Learning Platform Services..."
 echo ""
 
 # Function to check service health
@@ -14,10 +14,10 @@ check_service() {
     echo -n "Testing $name... "
 
     if curl -s -f "$url" > /dev/null 2>&1; then
-        echo "✅ OK"
+        echo " OK"
         return 0
     else
-        echo "❌ FAILED"
+        echo " FAILED"
         return 1
     fi
 }
@@ -32,7 +32,7 @@ check_service "Quiz Service" "http://localhost:8005/health"
 check_service "Kafka UI" "http://localhost:9000"
 
 echo ""
-echo "🔍 Testing Authentication..."
+echo " Testing Authentication..."
 
 # Test authentication
 REGISTER_RESPONSE=$(curl -s -X POST http://localhost:8000/auth/register \
@@ -44,13 +44,13 @@ REGISTER_RESPONSE=$(curl -s -X POST http://localhost:8000/auth/register \
   }')
 
 if echo "$REGISTER_RESPONSE" | grep -q "access_token"; then
-    echo "✅ Authentication working"
+    echo " Authentication working"
 
     # Extract token
     TOKEN=$(echo "$REGISTER_RESPONSE" | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
 
     echo ""
-    echo "🔍 Testing TTS Service..."
+    echo " Testing TTS Service..."
 
     # Test TTS
     TTS_RESPONSE=$(curl -s -X POST http://localhost:8000/api/tts/synthesize \
@@ -62,13 +62,13 @@ if echo "$REGISTER_RESPONSE" | grep -q "access_token"; then
       }')
 
     if echo "$TTS_RESPONSE" | grep -q "audio_id"; then
-        echo "✅ TTS Service working"
+        echo " TTS Service working"
     else
-        echo "❌ TTS Service failed"
+        echo " TTS Service failed"
     fi
 
     echo ""
-    echo "🔍 Testing Chat Service..."
+    echo " Testing Chat Service..."
 
     # Test Chat
     CHAT_RESPONSE=$(curl -s -X POST http://localhost:8000/api/chat/message \
@@ -79,14 +79,14 @@ if echo "$REGISTER_RESPONSE" | grep -q "access_token"; then
       }')
 
     if echo "$CHAT_RESPONSE" | grep -q "conversation_id"; then
-        echo "✅ Chat Service working"
+        echo " Chat Service working"
     else
-        echo "❌ Chat Service failed"
+        echo " Chat Service failed"
     fi
 
 else
-    echo "❌ Authentication failed"
+    echo " Authentication failed"
 fi
 
 echo ""
-echo "✅ All tests completed!"
+echo " All tests completed!"
